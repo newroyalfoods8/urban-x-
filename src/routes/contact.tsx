@@ -221,7 +221,6 @@ export default function ContactPage() {
                       <option>Gardening Services</option>
                       <option>Landscaping & Outdoor Solutions</option>
                       <option>IT Solutions</option>
-                      <option>The Hungry Scholars - Institutional Catering</option>
                       <option>General Enquiry</option>
                     </select>
                     {errors.service && (

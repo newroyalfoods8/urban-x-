@@ -5,11 +5,9 @@ import { demarvelBrand, demarvelContact } from "@/lib/siteContent";
 import { Mail, MapPin, Phone } from "lucide-react";
 
 const footerProjectSlugs = [
-  "hungry-scholar",
   "raj-bungalows",
   "aishwarya-realtors",
   "new-royal-services",
-  "royal-foods-hospitality-services",
   "guest-house",
 ];
 

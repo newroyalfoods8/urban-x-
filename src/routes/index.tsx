@@ -7,7 +7,6 @@ import {
   demarvelConstructionDetails,
   demarvelContact,
   demarvelCoreCapabilities,
-  demarvelEventsDetails,
   demarvelGardeningDetails,
   demarvelHousingDetails,
   demarvelInteriorDetails,
@@ -19,7 +18,6 @@ import { cn } from "@/lib/utils";
 import { projects } from "@/lib/projects";
 import {
   ArrowRight,
-  CalendarDays,
   Check,
   Compass,
   Construction,
@@ -541,94 +539,6 @@ export default function HomePage() {
                 </div>
               </div>
             ))}
-          </StackRail>
-        </div>
-      </section>
-
-      <section className="bg-secondary/40 py-20">
-        <div className="container-x grid gap-10 lg:grid-cols-[0.92fr_1.08fr] lg:items-start">
-          <ServiceMedia
-            src="/project-photos/vip-events/vip-events-04.jpeg"
-            alt="Guests gathered in a decorated event hall"
-          />
-
-          <StackRail>
-            <div className="rounded-[2rem] bg-background p-6 shadow-luxe md:p-8">
-              <SectionHeading
-                align="left"
-                eyebrow="De Marvel Infra Solutions: Events & Management"
-                title="Planning, managing and executing memorable events"
-                subtitle="Corporate conferences, birthdays, weddings, inaugurations and celebrity management, handled with precision and professionalism."
-                titleClassName="max-w-2xl text-primary"
-                subtitleClassName="max-w-xl text-muted-foreground"
-              />
-              <div className="mt-6 rounded-2xl bg-secondary/50 p-5">
-                <div className="text-xs font-semibold uppercase tracking-[0.3em] text-gold">
-                  Event promise
-                </div>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  {demarvelEventsDetails.promise}
-                </p>
-              </div>
-            </div>
-
-            <div className="grid gap-5 lg:grid-cols-[0.9fr_1.1fr]">
-              <div className="rounded-2xl bg-secondary/40 p-6">
-                <div className="mb-3 text-xs font-semibold uppercase tracking-[0.3em] text-gold">
-                  Planning and execution
-                </div>
-                <p className="text-sm leading-relaxed text-muted-foreground">
-                  We plan every detail, from decor and ambience to the final guest experience.
-                </p>
-              </div>
-              <div className="rounded-2xl bg-card p-6 shadow-card-luxe">
-                <ul className="grid gap-3 sm:grid-cols-2">
-                  {demarvelEventsDetails.services.slice(0, 3).map((item) => (
-                    <li
-                      key={item}
-                      className="flex items-start gap-3 text-sm leading-relaxed text-muted-foreground"
-                    >
-                      <CalendarDays className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-
-            <div className="grid gap-5 lg:grid-cols-[0.9fr_1.1fr]">
-              <div className="rounded-2xl bg-secondary/40 p-6">
-                <div className="mb-3 text-xs font-semibold uppercase tracking-[0.3em] text-gold">
-                  Guest care
-                </div>
-                <p className="text-sm leading-relaxed text-muted-foreground">
-                  Guest coordination, hospitality and celebrity handling with a polished,
-                  professional approach.
-                </p>
-              </div>
-              <div className="rounded-2xl bg-card p-6 shadow-card-luxe">
-                <div className="flex flex-wrap gap-2">
-                  {demarvelEventsDetails.services.slice(3).map((item) => (
-                    <span
-                      key={item}
-                      className="rounded-full border border-border bg-secondary px-4 py-2 text-sm text-foreground/80"
-                    >
-                      {item}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            <div className="rounded-2xl bg-card p-6 shadow-card-luxe">
-              <p className="text-sm leading-relaxed text-muted-foreground">
-                {demarvelEventsDetails.promise}
-              </p>
-              <p className="mt-4 text-sm leading-relaxed text-foreground/80">
-                From intimate gatherings to grand celebrations, every event is timed, styled and
-                delivered with care.
-              </p>
-            </div>
           </StackRail>
         </div>
       </section>

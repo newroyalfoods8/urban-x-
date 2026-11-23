@@ -4,7 +4,6 @@ import {
   Briefcase,
   Building2,
   CalendarDays,
-  ChefHat,
   Construction,
   Factory,
   HardHat,
@@ -66,13 +65,12 @@ export const demarvelStudio = {
 };
 
 export const demarvelTeam = [
-  { name: "Raghvendra", role: "De Marvel Infra Solutions Team" },
   { name: "Virendra Pratap Karad", role: "Director" },
-  { name: "Virendra Pratap Karad", role: "Deputy Director" },
+  { name: "Raghvendra M Chate", role: "Deputy Director" },
   { name: "Krishna Yadav", role: "Special Duty Officer" },
-  { name: "Sagar Bhosale", role: "Operations Manager" },
-  { name: "Alefia", role: "Interior Designer" },
-  { name: "Sahil", role: "Interior Design Team" },
+  { name: "Sagar Raghvendra Bhosale", role: "Operations Manager" },
+  { name: "Alfiya Pathan", role: "Interior Designer" },
+  { name: "Sahil Khuntwal", role: "Interior Design Team" },
   { name: "Rahul Singh", role: "Interior Design Team" },
   { name: "Anil Karad", role: "De Marvel Infra Solutions Team" },
 ];
@@ -307,20 +305,20 @@ export const demarvelBrandCards: BrandCard[] = [
     to: "/aishwarya-height",
   },
   {
-    icon: ChefHat,
-    label: "The Hungry Scholars",
-    tagline: "Institutional Catering",
-    description:
-      "Trusted food service for educational institutions, large-scale daily operations and hygienic kitchen management.",
-    to: "/the-hungry-scholars",
-  },
-  {
     icon: Briefcase,
     label: "SGM Services",
     tagline: "Commercial Offices & Guest Houses",
     description:
       "Commercial office interiors, guest-house spaces and institutional projects delivered with practical planning and execution.",
     to: "/sgm-services",
+  },
+  {
+    icon: Building2,
+    label: "MIT ADT New Hostel Building",
+    tagline: "Hostels & Institutional Buildings",
+    description:
+      "Proposed hostel building design for MIT ADT University, planned for institutional residential living.",
+    to: "/projects/mit-adt-new-hostel-building",
   },
 ];
 
@@ -367,7 +365,6 @@ export const demarvelProjectHighlights = [
   "New Hostel Tower - Aishwarya Realtors",
   "SRM Services",
   "Surya Jyoti Services",
-  "Royal Foods",
   "SGM Services",
   "Sahara Properties",
   "SSPL",
@@ -467,7 +464,6 @@ export const demarvelInteriorDetails = {
   },
   projectsHandled: [
     "New Royal Services",
-    "The Hungry Scholars",
     "De Marvel Infra Solutions",
     "Aishwarya Realtors",
   ],
@@ -589,81 +585,6 @@ export const demarvelConstructionSpecialties = [
   "Air conditioning and HVAC systems",
   "Lift lobbies and common area development",
   "Glass facades and cladding for corporate spaces",
-];
-
-export const theHungryScholarsMetrics = [
-  { value: "25+ Years", label: "industry experience" },
-  { value: "2,200-2,500", label: "students served daily" },
-  { value: "8", label: "service specialities" },
-  { value: "1000+ sq ft", label: "kitchen space" },
-];
-
-export const theHungryScholarsStrengths = [
-  "25+ years of experience in institutional catering",
-  "Trusted by educational institutions",
-  "Large-scale daily operations",
-  "Strict hygiene and food safety controls",
-  "Nutritious and balanced meals",
-  "Experienced and professional team",
-  "Timely and reliable service",
-  "Customer satisfaction focus",
-];
-
-export const theHungryScholarsServices = [
-  "Hostel Mess Management",
-  "College and University Catering",
-  "Breakfast, Lunch and Dinner Services",
-  "Institutional Food Services",
-  "Event and Seminar Catering",
-  "Bulk Food Supply",
-  "Hygienic Kitchen Operations",
-  "Customized Meal Planning",
-];
-
-export const theHungryScholarsQualityCommitments = [
-  "Fresh and quality ingredients",
-  "Clean and hygienic cooking environment",
-  "Balanced and nutritious meal planning",
-  "Regular quality checks and supervision",
-  "Consistent taste and food standards",
-  "Professional staff training and discipline",
-];
-
-export const theHungryScholarsOperationalStrength = [
-  { category: "Industry Experience", details: "25+ Years" },
-  { category: "Daily Serving Capacity", details: "2,200-2,500 Students" },
-  { category: "Core Specialization", details: "Institutional Catering" },
-  { category: "Focus Areas", details: "Hygiene, Nutrition and Quality" },
-  { category: "Service Commitment", details: "Timely and Professional" },
-  { category: "Client Segment", details: "Educational Institutions" },
-];
-
-export const theHungryScholarsDirectorMessage =
-  "At The Hungry Scholars, our mission is to provide safe, hygienic, nutritious and quality food with complete dedication and professionalism. For more than 25 years, we have focused on high standards, operational discipline and long-term trust.";
-
-export const theHungryScholarsContact = {
-  venue: "MIT ADT University, Loni Kalbhor, Pune, Maharashtra 412201",
-  director: "Dr. Rajeshwari M Karad",
-  phones: ["+91 8983630096"],
-  email: "thehungryscholars8@gmail.com",
-  emailHref: "mailto:thehungryscholars8@gmail.com",
-};
-
-export const theHungryScholarsWhyChoose = [
-  "Decades of institutional catering experience",
-  "Consistent quality for large student communities",
-  "Balanced nutrition built into every menu plan",
-  "Reliable daily operations at scale",
-  "Food safety and hygiene led by disciplined processes",
-  "Responsive service and long-term relationship focus",
-];
-
-export const theHungryScholarsMenuFocus = [
-  "Healthy daily meals",
-  "Hostel dining support",
-  "Special diet meal plans",
-  "Event and seminar catering",
-  "Bulk food production",
 ];
 
 export const sharedSocialIcons = [Award, Star, Wrench, HardHat];

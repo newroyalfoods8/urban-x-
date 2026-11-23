@@ -51,6 +51,9 @@ const portfolioCategoryDetails: Array<{
   },
 ];
 
+// The MIT ADT hostel is presented as a De Marvel service offering rather than a portfolio record.
+const portfolioProjects = projects.filter((project) => project.id !== "mit-adt-new-hostel-building");
+
 function ProjectVisual({ project, compact = false }: { project: Project; compact?: boolean }) {
   if (project.thumbnail) {
     return (
@@ -129,8 +132,8 @@ export default function PortfolioPage() {
   const visibleProjects = useMemo(
     () =>
       filter === "all"
-        ? projects
-        : projects.filter((project) => project.categories.includes(filter)),
+        ? portfolioProjects
+        : portfolioProjects.filter((project) => project.categories.includes(filter)),
     [filter],
   );
 
@@ -168,7 +171,7 @@ export default function PortfolioPage() {
             </div>
             <div className="grid grid-cols-2 gap-3 self-end sm:grid-cols-3 md:grid-cols-2">
               <div className="rounded-xl bg-card p-4 shadow-card-luxe">
-                <div className="text-3xl font-bold text-primary">{projects.length}</div>
+                <div className="text-3xl font-bold text-primary">{portfolioProjects.length}</div>
                 <div className="mt-1 text-xs uppercase tracking-[0.16em] text-muted-foreground">
                   Named project groups
                 </div>
@@ -205,7 +208,7 @@ export default function PortfolioPage() {
 
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {portfolioCategoryDetails.map((category, index) => {
-                const count = projects.filter((project) =>
+                const count = portfolioProjects.filter((project) =>
                   project.categories.includes(category.value),
                 ).length;
 

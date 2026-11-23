@@ -4,7 +4,6 @@ import { BrandServiceDetailTemplate } from "@/components/site/BrandServiceDetail
 import {
   aishwaryaHeightData,
   deMarvelFurnishingsData,
-  theHungryScholarsData,
   newRoyalServicesData,
 } from "@/lib/brandServiceData";
 import { slugify } from "@/lib/utils";
@@ -15,8 +14,6 @@ const brandCatalog = {
   "aishwarya-height": aishwaryaHeightData,
   "aishwarya-rental": aishwaryaHeightData,
   "de-marvel-furnishings": deMarvelFurnishingsData,
-  "the-hungry-scholars": theHungryScholarsData,
-  "royal-foods": theHungryScholarsData,
   "urban-de": deMarvelFurnishingsData,
 } as const;
 

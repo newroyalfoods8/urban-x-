@@ -3,11 +3,11 @@ import { demarvelBrandCards } from "@/lib/siteContent";
 import { cn } from "@/lib/utils";
 import { ArrowRight } from "lucide-react";
 import buildingExterior from "@/assets/aishwarya-heights/building-exterior.jpeg";
-import hungryScholar from "@/assets/the-hungry-scholars/the-hungry-scholar.jpeg";
+import mitAdtNewHostel from "@/assets/mit-adt-new-hostel.jpg";
 import sgmServices from "@/assets/sgm-services.jpeg";
 import landscapedLawn from "@/assets/lawns.png";
 
-const brandImages = [landscapedLawn, buildingExterior, hungryScholar, sgmServices] as const;
+const brandImages = [landscapedLawn, buildingExterior, sgmServices, mitAdtNewHostel] as const;
 
 type ActiveBrandsSectionProps = {
   eyebrow: string;

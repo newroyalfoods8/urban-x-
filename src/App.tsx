@@ -9,7 +9,6 @@ const ContactPage = lazy(() => import("./routes/contact"));
 const NewRoyalServicesPage = lazy(() => import("./routes/new-royal-services"));
 const AishwaryaHeightPage = lazy(() => import("./routes/aishwarya-height"));
 const DeMarvelFurnishingsPage = lazy(() => import("./routes/de-marvel-furnishings"));
-const TheHungryScholarsPage = lazy(() => import("./routes/royal-foods"));
 const SgmServicesPage = lazy(() => import("./routes/sgm-services"));
 const BrandServiceDetailPage = lazy(() => import("./routes/brand-service-detail"));
 
@@ -51,7 +50,7 @@ function NotFoundPage() {
 export default function App() {
   const path = window.location.pathname.replace(/\/$/, "") || "/";
   const detailMatch = path.match(
-    /^\/(new-royal-services|aishwarya-height|aishwarya-rental|de-marvel-furnishings|the-hungry-scholars|royal-foods|urban-de)\/([^/]+)$/,
+    /^\/(new-royal-services|aishwarya-height|aishwarya-rental|de-marvel-furnishings|urban-de)\/([^/]+)$/,
   );
   const projectMatch = path.match(/^\/projects\/([^/]+)$/);
 
@@ -73,8 +72,6 @@ export default function App() {
                   | "aishwarya-height"
                   | "aishwarya-rental"
                   | "de-marvel-furnishings"
-                  | "the-hungry-scholars"
-                  | "royal-foods"
                   | "urban-de"
               }
               serviceSlug={serviceSlug}
@@ -104,9 +101,6 @@ export default function App() {
             return <DeMarvelFurnishingsPage />;
           case "/urban-de":
             return <DeMarvelFurnishingsPage />;
-          case "/the-hungry-scholars":
-          case "/royal-foods":
-            return <TheHungryScholarsPage />;
           default:
             return <NotFoundPage />;
         }

@@ -1,4 +1,10 @@
 import landscapedLawn from "@/assets/lawns.png";
+import mitAdtNewHostel from "@/assets/mit-adt-new-hostel.jpg";
+import mitAdtSitePlan from "@/assets/mit-adt-hostel/site-plan.jpg";
+import mitAdtGroundFloorPlan from "@/assets/mit-adt-hostel/ground-floor-plan.jpg";
+import mitAdtFirstFloorPlan from "@/assets/mit-adt-hostel/first-floor-plan.jpg";
+import mitAdtRoomLayouts from "@/assets/mit-adt-hostel/room-layouts.jpg";
+import mitAdtBuildingSection from "@/assets/mit-adt-hostel/building-section.jpg";
 import { newRoyalServicesGallery } from "@/lib/newRoyalServicesGallery";
 import { comLaboratoriesGallery } from "@/lib/comLaboratoriesGallery";
 import { sobProjectGallery } from "@/lib/sobProjectGallery";
@@ -88,20 +94,13 @@ const sobProjectImageGallery = sobProjectGallery.map((src, index) => ({
   caption: "Original SOB, COM and SOC project photograph",
 }));
 
-const hungryScholarGallery = projectPhotoGallery("hungry-scholar-cafe", "Hungry Scholar Cafe", 12).slice(1);
 const rajBungalowGallery = projectPhotoGallery("raj-bungalow", "Raj Bungalow", 9);
-const royalFoodsGallery = projectPhotoGallery(
-  "royal-foods-hospitality-services",
-  "Royal Foods Hospitality Services",
-  18,
-);
 const shreeAnganGallery = projectPhotoGallery("shree-angan-hostel", "Shree Angan Hostel", 7);
 const vaishnaviPrideGallery = projectPhotoGallery(
   "vaishnavi-pride-hostel",
   "Vaishnavi Pride Hostel",
   6,
 );
-const vipEventsGallery = projectPhotoGallery("vip-events", "VIP Events", 7);
 const vitthalKrupaGallery = projectPhotoGallery("vitthal-krupa-hostel", "Vitthal Krupa Hostel", 6).slice(1);
 const classroomsGallery = projectPhotoGallery("classrooms", "Classrooms", 9);
 const guestHouseGallery = projectPhotoGallery("guest-house", "Guest House", 4);
@@ -111,19 +110,63 @@ const naliniPrideGallery = projectPhotoGallery("nalini-pride-hostel", "Nalini Pr
 
 export const projects: Project[] = [
   {
-    id: "hungry-scholar",
-    slug: "hungry-scholar",
-    title: "Hungry Scholar",
-    primaryCategory: portfolioCategories["interior-design"],
-    categories: ["interior-design", "institutional"],
+    id: "mit-adt-new-hostel-building",
+    slug: "mit-adt-new-hostel-building",
+    title: "MIT ADT New Hostel Building",
+    primaryCategory: portfolioCategories.institutional,
+    categories: ["institutional", "infrastructure", "architectural"],
     description:
-      "Interior design and execution work represented through the available project photographs.",
-    scopeOfWork: ["Interior design work", "Interior execution"],
-    status: "completed",
-    thumbnail: hungryScholarGallery[0]?.src,
-    gallery: hungryScholarGallery,
+      "Proposed hostel building at Gat No. 125 B, Plot D2, Pune for MIT ADT University. The design brings together student accommodation, academic support spaces and on-site amenities.",
+    scopeOfWork: [
+      "Site planning with internal roads, landscaped open spaces and vehicle parking",
+      "Hostel accommodation planning with single- and double-occupancy room layouts",
+      "Student amenities including a library, gym, infirmary, mess, coffee shop and breakout spaces",
+      "Ground-floor administration, warden, laundry and housekeeping facilities",
+      "Architectural floor plans, room layouts and building-section documentation",
+    ],
+    status: "proposed",
+    thumbnail: mitAdtNewHostel,
+    gallery: [
+      {
+        src: mitAdtNewHostel,
+        alt: "MIT ADT proposed hostel building rendering",
+        type: "render",
+        caption: "Proposed hostel building design",
+      },
+      {
+        src: mitAdtSitePlan,
+        alt: "MIT ADT hostel site plan",
+        type: "drawing",
+        caption: "Site plan showing internal roads, open spaces, parking and building access",
+      },
+      {
+        src: mitAdtGroundFloorPlan,
+        alt: "MIT ADT hostel ground-floor plan",
+        type: "drawing",
+        caption: "Ground-floor plan with mess, administration, warden and service areas",
+      },
+      {
+        src: mitAdtFirstFloorPlan,
+        alt: "MIT ADT hostel first-floor plan",
+        type: "drawing",
+        caption: "First-floor plan with library, gym, infirmary, breakout spaces and student rooms",
+      },
+      {
+        src: mitAdtRoomLayouts,
+        alt: "MIT ADT hostel student room layouts",
+        type: "drawing",
+        caption: "Single- and double-occupancy student room layout studies",
+      },
+      {
+        src: mitAdtBuildingSection,
+        alt: "MIT ADT hostel building section",
+        type: "drawing",
+        caption: "Building section showing parking, service floor, ground floor and upper hostel levels",
+      },
+    ],
+    associatedOrganization: "MIT ADT University",
     confirmationNote:
-      "Photographs supplied in the project repository are shown as verified project assets.",
+      "Project information and drawings are based on the supplied MIT ADT New Hostel Building Design document.",
   },
   {
     id: "mp-office-sob-com-soc",
@@ -249,18 +292,6 @@ export const projects: Project[] = [
     associatedOrganization: "New Royal Services",
   },
   {
-    id: "royal-foods-hospitality-services",
-    slug: "royal-foods-hospitality-services",
-    title: "Royal Foods Hospitality Services",
-    primaryCategory: portfolioCategories.commercial,
-    categories: ["commercial", "institutional", "interior-design"],
-    description: "Hospitality and food-service spaces documented through the supplied project album.",
-    scopeOfWork: ["Hospitality space support", "Food-service environments", "Interior execution"],
-    status: "completed",
-    thumbnail: royalFoodsGallery[0]?.src,
-    gallery: royalFoodsGallery,
-  },
-  {
     id: "shree-angan-hostel",
     slug: "shree-angan-hostel",
     title: "Shree Angan Hostel",
@@ -283,18 +314,6 @@ export const projects: Project[] = [
     status: "completed",
     thumbnail: vaishnaviPrideGallery[0]?.src,
     gallery: vaishnaviPrideGallery,
-  },
-  {
-    id: "vip-events",
-    slug: "vip-events",
-    title: "VIP Events",
-    primaryCategory: portfolioCategories.commercial,
-    categories: ["commercial", "institutional", "interior-design"],
-    description: "Event, hospitality and guest coordination work represented through the supplied album.",
-    scopeOfWork: ["Event environments", "Hospitality coordination", "Guest-facing spaces"],
-    status: "completed",
-    thumbnail: vipEventsGallery[0]?.src,
-    gallery: vipEventsGallery,
   },
   {
     id: "vitthal-krupa-hostel",

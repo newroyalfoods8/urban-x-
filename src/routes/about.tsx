@@ -13,15 +13,13 @@ import {
   demarvelWhyChoose,
 } from "@/lib/siteContent";
 import { ArrowRight, Compass, Mail, Phone, Route, Sparkles, Star } from "lucide-react";
-import aboutImg from "@/assets/about-building-enhanced.jpg";
+import aboutImg from "@/assets/mit-adt-new-hostel.jpg";
 
 const focusCards = demarvelServiceAreas.slice(0, 4);
 const aboutProjectSlugs = [
-  "hungry-scholar",
   "raj-bungalows",
   "aishwarya-realtors",
   "new-royal-services",
-  "royal-foods-hospitality-services",
   "guest-house",
 ];
 

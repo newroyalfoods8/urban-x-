@@ -1,6 +1,5 @@
 import type { ServicePageData } from "@/components/site/ServicePageTemplate";
 import {
-  ChefHat,
   Building2,
   Layers,
   Construction,
@@ -27,15 +26,8 @@ import hero2 from "@/assets/hero-2.jpg";
 import hero3 from "@/assets/hero-3.jpg";
 import marble from "@/assets/service-marble.jpg";
 import rental from "@/assets/service-rental.jpg";
-import { theHungryScholarsGallery } from "@/lib/theHungryScholarsGallery";
 import landscapedLawn from "@/assets/lawns.png";
 import { newRoyalServicesGallery } from "@/lib/newRoyalServicesGallery";
-import {
-  theHungryScholarsDirectorMessage,
-  theHungryScholarsOperationalStrength,
-  theHungryScholarsServices,
-  theHungryScholarsStrengths,
-} from "@/lib/siteContent";
 
 const featuredInteriorGallery = [
   "/de-marvel-furnishings/interior-bedroom-01.jpg",
@@ -123,7 +115,6 @@ export const newRoyalServicesData = {
   ],
   gallery: [...newRoyalServicesGallery],
 } satisfies ServicePageData;
-
 export const aishwaryaHeightData = {
   companyName: "Aishwarya Realtors",
   accentLabel: "Construction & Contracting",
@@ -308,30 +299,3 @@ export const deMarvelFurnishingsData = {
   ],
 } satisfies ServicePageData;
 
-export const theHungryScholarsData = {
-  companyName: "The Hungry Scholars",
-  accentLabel: "Institutional Catering",
-  tagline: "Trusted food service partner for educational institutions",
-  detailBasePath: "/the-hungry-scholars",
-  banner: theHungryScholarsGallery[0] ?? hero2,
-  intro: theHungryScholarsDirectorMessage,
-  about: [
-    "The Hungry Scholars is a professionally managed food service company with more than 25 years of experience in institutional catering and large-scale food operations.",
-    "We currently serve approximately 2,200 to 2,500 students at MIT ADT University and are known for reliable service, hygienic kitchens, balanced menus and consistent quality.",
-  ],
-  services: theHungryScholarsServices.map((service) => ({
-    icon: ChefHat,
-    title: service,
-    desc: "Dedicated food service planning and execution for institutional operations.",
-  })),
-  benefits: theHungryScholarsStrengths,
-  process: theHungryScholarsOperationalStrength.map((row, index) => ({
-    step: String(index + 1).padStart(2, "0"),
-    title: row.category,
-    desc: row.details,
-  })),
-  gallery:
-    theHungryScholarsGallery.length > 0
-      ? theHungryScholarsGallery
-      : [hero2, hero1, hero3, hero2, hero1, hero3],
-} satisfies ServicePageData;
