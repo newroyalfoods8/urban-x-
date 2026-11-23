@@ -112,7 +112,7 @@ export const projects: Project[] = [
   {
     id: "mit-adt-new-hostel-building",
     slug: "mit-adt-new-hostel-building",
-    title: "MIT ADT New Hostel Building",
+    title: "Hostel Building",
     primaryCategory: portfolioCategories.institutional,
     categories: ["institutional", "infrastructure", "architectural"],
     description:
@@ -166,7 +166,7 @@ export const projects: Project[] = [
     ],
     associatedOrganization: "MIT ADT University",
     confirmationNote:
-      "Project information and drawings are based on the supplied MIT ADT New Hostel Building Design document.",
+      "Project information and drawings are based on the supplied Hostel Building design document.",
   },
   {
     id: "mp-office-sob-com-soc",
