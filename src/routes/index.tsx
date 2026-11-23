@@ -40,7 +40,7 @@ import {
   type CSSProperties,
   type ReactNode,
 } from "react";
-import aboutImg from "@/assets/about-building-enhanced.jpg";
+import aboutImg from "@/assets/mit-adt-new-hostel.jpg";
 import landscapedLawn from "@/assets/lawns.png";
 import marble from "@/assets/service-marble.jpg";
 import interiorHeroImage from "@/assets/hero-luxury-living-room.jpg";
@@ -339,7 +339,7 @@ export default function HomePage() {
           <div className="relative">
             <img
               src={aboutImg}
-              alt="De Marvel Infra Solutions team and workspace"
+              alt="MIT ADT proposed hostel building"
               className="h-[280px] w-full rounded-2xl object-cover shadow-luxe sm:h-[380px] md:h-[460px] lg:h-[520px]"
               loading="lazy"
               decoding="async"
