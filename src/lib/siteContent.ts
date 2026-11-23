@@ -312,14 +312,6 @@ export const demarvelBrandCards: BrandCard[] = [
       "Commercial office interiors, guest-house spaces and institutional projects delivered with practical planning and execution.",
     to: "/sgm-services",
   },
-  {
-    icon: Building2,
-    label: "MIT ADT New Hostel Building",
-    tagline: "Hostels & Institutional Buildings",
-    description:
-      "Proposed hostel building design for MIT ADT University, planned for institutional residential living.",
-    to: "/projects/mit-adt-new-hostel-building",
-  },
 ];
 
 export const demarvelIndustries = [

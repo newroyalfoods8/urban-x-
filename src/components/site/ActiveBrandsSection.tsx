@@ -3,11 +3,10 @@ import { demarvelBrandCards } from "@/lib/siteContent";
 import { cn } from "@/lib/utils";
 import { ArrowRight } from "lucide-react";
 import buildingExterior from "@/assets/aishwarya-heights/building-exterior.jpeg";
-import mitAdtNewHostel from "@/assets/mit-adt-new-hostel.jpg";
 import sgmServices from "@/assets/sgm-services.jpeg";
 import landscapedLawn from "@/assets/lawns.png";
 
-const brandImages = [landscapedLawn, buildingExterior, sgmServices, mitAdtNewHostel] as const;
+const brandImages = [landscapedLawn, buildingExterior, sgmServices] as const;
 
 type ActiveBrandsSectionProps = {
   eyebrow: string;
@@ -50,7 +49,7 @@ export function ActiveBrandsSection({
           ) : null}
         </div>
 
-        <div className="grid gap-7 md:grid-cols-2 xl:grid-cols-4">
+        <div className="grid gap-7 md:grid-cols-2 xl:grid-cols-3">
           {demarvelBrandCards.map((brand, index) => (
             <Link
               key={brand.to}
