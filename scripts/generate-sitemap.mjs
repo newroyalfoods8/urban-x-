@@ -1,6 +1,6 @@
 import { mkdir, writeFile } from "node:fs/promises";
 
-const siteUrl = (process.env.SITE_URL || "https://demarvelinfrasolutions.com").replace(/\/$/, "");
+const siteUrl = (process.env.SITE_URL || "https://www.demarvelinfrasolutions.com").replace(/\/$/, "");
 const today = new Date().toISOString().slice(0, 10);
 
 const routes = [
