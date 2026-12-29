@@ -2,6 +2,7 @@ import { Link } from "@/components/site/AppLink";
 import { PageBanner } from "./PageBanner";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 import { slugify } from "@/lib/utils";
+import { submitWebForm } from "@/lib/webForm";
 import { useRef, useState } from "react";
 import { Check, ArrowRight, Sparkles, Send } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
@@ -26,6 +27,8 @@ export function ServicePageTemplate({ data }: { data: ServicePageData }) {
   const defaultService = data.services[0]?.title ?? data.companyName;
   const [selectedService, setSelectedService] = useState(defaultService);
   const [sent, setSent] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
   const [form, setForm] = useState({ name: "", phone: "", email: "", message: "" });
   const [errors, setErrors] = useState<Record<string, string>>({});
 
@@ -47,13 +50,31 @@ export function ServicePageTemplate({ data }: { data: ServicePageData }) {
     return nextErrors;
   };
 
-  const onSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const nextErrors = validate();
     setErrors(nextErrors);
-    if (Object.keys(nextErrors).length === 0) {
+    setSubmitError("");
+    if (Object.keys(nextErrors).length > 0) return;
+
+    setSubmitting(true);
+    try {
+      await submitWebForm({
+        subject: `New ${data.companyName} enquiry`,
+        form_type: "Service enquiry",
+        company: data.companyName,
+        service: selectedService,
+        name: form.name,
+        phone: form.phone,
+        email: form.email,
+        message: form.message,
+      });
       setSent(true);
       setForm({ name: "", phone: "", email: "", message: "" });
+    } catch (error) {
+      setSubmitError(error instanceof Error ? error.message : "Unable to send your enquiry");
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -334,9 +355,10 @@ export function ServicePageTemplate({ data }: { data: ServicePageData }) {
                 <div className="grid sm:grid-cols-2 gap-3">
                   <button
                     type="submit"
+                    disabled={submitting}
                     className="w-full px-6 py-3.5 bg-gradient-gold text-primary font-semibold rounded-md hover-lift inline-flex items-center justify-center gap-2"
                   >
-                    Send Enquiry <Send className="w-4 h-4" />
+                    {submitting ? "Sending..." : "Send Enquiry"} <Send className="w-4 h-4" />
                   </button>
                   <a
                     href="https://wa.me/918983630096"
@@ -345,6 +367,7 @@ export function ServicePageTemplate({ data }: { data: ServicePageData }) {
                     WhatsApp <WhatsAppIcon className="w-4 h-4" />
                   </a>
                 </div>
+                {submitError && <p className="text-sm text-destructive">{submitError}</p>}
               </form>
             )}
           </div>

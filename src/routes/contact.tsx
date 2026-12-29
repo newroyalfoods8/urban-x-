@@ -3,11 +3,14 @@ import { SiteLayout } from "@/components/site/Layout";
 import { PageBanner } from "@/components/site/PageBanner";
 import { WhatsAppIcon } from "@/components/site/WhatsAppIcon";
 import { demarvelBrand, demarvelContact } from "@/lib/siteContent";
+import { submitWebForm } from "@/lib/webForm";
 import { Check, Mail, MapPin, Phone, Send } from "lucide-react";
 import type { FormEvent } from "react";
 
 export default function ContactPage() {
   const [sent, setSent] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
   const [form, setForm] = useState({ name: "", phone: "", email: "", service: "", message: "" });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const mapQuery = encodeURIComponent(demarvelContact.office);
@@ -24,13 +27,30 @@ export default function ContactPage() {
     return nextErrors;
   };
 
-  const onSubmit = (event: FormEvent) => {
+  const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const nextErrors = validate();
     setErrors(nextErrors);
-    if (Object.keys(nextErrors).length === 0) {
+    setSubmitError("");
+    if (Object.keys(nextErrors).length > 0) return;
+
+    setSubmitting(true);
+    try {
+      await submitWebForm({
+        subject: "New contact enquiry",
+        form_type: "Contact enquiry",
+        name: form.name,
+        phone: form.phone,
+        email: form.email,
+        service: form.service,
+        message: form.message,
+      });
       setSent(true);
       setForm({ name: "", phone: "", email: "", service: "", message: "" });
+    } catch (error) {
+      setSubmitError(error instanceof Error ? error.message : "Unable to send your enquiry");
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -252,10 +272,12 @@ export default function ContactPage() {
 
                   <button
                     type="submit"
+                    disabled={submitting}
                     className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-gradient-gold px-6 py-3.5 font-semibold text-primary hover-lift"
                   >
-                    Send Enquiry <Send className="h-4 w-4" />
+                    {submitting ? "Sending..." : "Send Enquiry"} <Send className="h-4 w-4" />
                   </button>
+                  {submitError && <p className="text-sm text-destructive">{submitError}</p>}
                 </form>
               )}
             </div>
