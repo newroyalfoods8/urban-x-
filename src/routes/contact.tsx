@@ -17,7 +17,7 @@ export default function ContactPage() {
   const validate = () => {
     const nextErrors: Record<string, string> = {};
     if (!form.name.trim() || form.name.length > 100) nextErrors.name = "Name is required";
-    if (!/^[+\d\s()-]{7,20}$/.test(form.phone)) nextErrors.phone = "Valid phone required";
+    if (!/^\d{10}$/.test(form.phone)) nextErrors.phone = "Phone number must be exactly 10 digits";
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) nextErrors.email = "Valid email required";
     if (!form.service) nextErrors.service = "Please select a service";
     if (!form.message.trim() || form.message.length > 1000) nextErrors.message = "Message required";
@@ -177,10 +177,15 @@ export default function ContactPage() {
                         Phone *
                       </label>
                       <input
+                        type="tel"
+                        inputMode="numeric"
                         className={inputClass}
                         value={form.phone}
-                        onChange={(event) => setForm({ ...form, phone: event.target.value })}
-                        maxLength={20}
+                        onChange={(event) =>
+                          setForm({ ...form, phone: event.target.value.replace(/\D/g, "").slice(0, 10) })
+                        }
+                        maxLength={10}
+                        pattern="[0-9]{10}"
                       />
                       {errors.phone && (
                         <p className="mt-1 text-xs text-destructive">{errors.phone}</p>
