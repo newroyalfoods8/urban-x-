@@ -203,7 +203,13 @@ function FactCard({ label, value }: { label: string; value: string }) {
 
 export default function AishwaryaHeightPage() {
   return (
-    <SiteLayout>
+    <SiteLayout
+      seo={{
+        title: "Aishwarya Realtors | De Marvel Infra Solutions",
+        description:
+          "Explore Aishwarya Realtors residential planning, interiors and project execution in Pune.",
+      }}
+    >
       <PageBanner
         title="Aishwarya Realtors"
         subtitle="Inspired Living, Perfectly Placed in Kothrud"

@@ -4,7 +4,13 @@ import { newRoyalServicesData } from "@/lib/brandServiceData";
 
 export default function NewRoyalServicesPage() {
   return (
-    <SiteLayout>
+    <SiteLayout
+      seo={{
+        title: "New Royal Services | De Marvel Infra Solutions",
+        description:
+          "Landscaping, interior design, architecture and IT support for homes, businesses and institutions.",
+      }}
+    >
       <ServicePageTemplate data={newRoyalServicesData} />
     </SiteLayout>
   );

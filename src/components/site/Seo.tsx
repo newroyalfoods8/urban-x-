@@ -1,8 +1,8 @@
 import { useEffect } from "react";
+import { demarvelContact } from "@/lib/siteContent";
+import { siteDescription, siteName, socialPreviewPath } from "@/lib/siteConfig";
 
-const siteName = "De Marvel Infra Solutions";
-const defaultDescription =
-  "De Marvel Infra Solutions delivers interior design, architectural design solutions, infrastructure development, landscaping and project execution.";
+const defaultDescription = siteDescription;
 
 const routeMeta: Record<string, { title: string; description: string }> = {
   "/": {
@@ -25,6 +25,22 @@ const routeMeta: Record<string, { title: string; description: string }> = {
     title: `Contact | ${siteName}`,
     description: `Discuss residential, commercial, institutional and infrastructure requirements with ${siteName}.`,
   },
+  "/sgm-services": {
+    title: `SGM Services | ${siteName}`,
+    description: `Commercial offices, guest houses and hostel project work delivered through SGM Services in Pune.`,
+  },
+  "/new-royal-services": {
+    title: `New Royal Services | ${siteName}`,
+    description: `Landscaping, interior design, architecture and IT support for homes, businesses and institutions.`,
+  },
+  "/aishwarya-height": {
+    title: `Aishwarya Realtors | ${siteName}`,
+    description: `Explore Aishwarya Realtors residential planning, interiors and project execution in Pune.`,
+  },
+  "/de-marvel-furnishings": {
+    title: `De Marvel Furnishings | ${siteName}`,
+    description: `Residential, commercial and institutional interior furnishings, space planning and installation support.`,
+  },
 };
 
 function setMeta(name: string, content: string, property = false) {
@@ -39,7 +55,15 @@ function setMeta(name: string, content: string, property = false) {
   element.setAttribute("content", content);
 }
 
-export function Seo({ title, description }: { title?: string; description?: string }) {
+export function Seo({
+  title,
+  description,
+  noindex = false,
+}: {
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+}) {
   useEffect(() => {
     const path = window.location.pathname.replace(/\/$/, "") || "/";
     const meta = routeMeta[path] ?? {
@@ -48,21 +72,30 @@ export function Seo({ title, description }: { title?: string; description?: stri
     };
     const resolvedTitle = title ?? meta.title;
     const resolvedDescription = description ?? meta.description;
-    const canonical = `${window.location.origin}${window.location.pathname}`;
+    const canonical = `${window.location.origin}${path}`;
+    const image = `${window.location.origin}${socialPreviewPath}`;
 
     document.title = resolvedTitle;
     setMeta("description", resolvedDescription);
+    setMeta(
+      "robots",
+      noindex ? "noindex, nofollow" : "index, follow, max-image-preview:large, max-snippet:-1",
+    );
+    setMeta("author", siteName);
+    setMeta("keywords", "interior design Pune, architecture Pune, infrastructure development, landscaping Pune, turnkey construction");
     setMeta("og:type", "website", true);
     setMeta("og:site_name", siteName, true);
+    setMeta("og:locale", "en_IN", true);
     setMeta("og:title", resolvedTitle, true);
     setMeta("og:description", resolvedDescription, true);
     setMeta("og:url", canonical, true);
-    setMeta("og:image", `${window.location.origin}/demarvel-social-preview.png`, true);
+    setMeta("og:image", image, true);
     setMeta("og:image:alt", `${siteName} logo`, true);
     setMeta("twitter:card", "summary_large_image");
     setMeta("twitter:title", resolvedTitle);
     setMeta("twitter:description", resolvedDescription);
-    setMeta("twitter:image", `${window.location.origin}/demarvel-social-preview.png`);
+    setMeta("twitter:image", image);
+    setMeta("twitter:image:alt", `${siteName} logo`);
 
     let canonicalLink = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (!canonicalLink) {
@@ -81,13 +114,43 @@ export function Seo({ title, description }: { title?: string; description?: stri
     }
     structuredData.textContent = JSON.stringify({
       "@context": "https://schema.org",
-      "@type": "Organization",
-      name: siteName,
-      url: window.location.origin,
-      telephone: "+91 8983630096",
-      sameAs: [],
+      "@graph": [
+        {
+          "@type": "LocalBusiness",
+          "@id": `${window.location.origin}/#business`,
+          name: siteName,
+          url: window.location.origin,
+          image,
+          description: defaultDescription,
+          telephone: demarvelContact.phoneDisplay,
+          priceRange: "$$",
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: demarvelContact.office,
+            addressLocality: "Pune",
+            addressRegion: "Maharashtra",
+            addressCountry: "IN",
+          },
+          areaServed: ["Pune", "Maharashtra", "India"],
+        },
+        {
+          "@type": "WebSite",
+          "@id": `${window.location.origin}/#website`,
+          url: window.location.origin,
+          name: siteName,
+          publisher: { "@id": `${window.location.origin}/#business` },
+        },
+        {
+          "@type": "WebPage",
+          "@id": `${canonical}#webpage`,
+          url: canonical,
+          name: resolvedTitle,
+          description: resolvedDescription,
+          isPartOf: { "@id": `${window.location.origin}/#website` },
+        },
+      ],
     });
-  }, [description, title]);
+  }, [description, noindex, title]);
 
   return null;
 }

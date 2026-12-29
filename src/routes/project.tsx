@@ -49,7 +49,7 @@ export default function ProjectPage({ projectSlug }: { projectSlug: string }) {
 
   if (!project) {
     return (
-      <SiteLayout>
+      <SiteLayout seo={{ noindex: true, title: "Project Not Found | De Marvel Infra Solutions" }}>
         <section className="container-x flex min-h-[60vh] items-center justify-center py-20">
           <div className="max-w-lg text-center">
             <p className="text-xs font-semibold uppercase tracking-[0.3em] text-gold">Projects</p>

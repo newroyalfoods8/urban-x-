@@ -66,7 +66,12 @@ export default function BrandServiceDetailPage({
     }));
 
   return (
-    <SiteLayout>
+    <SiteLayout
+      seo={{
+        title: `${service.title} | ${brand.companyName} | De Marvel Infra Solutions`,
+        description: `${service.desc} ${brand.companyName} delivers practical project support across Pune and Maharashtra.`,
+      }}
+    >
       <BrandServiceDetailTemplate
         data={{
           brandName: brand.companyName,

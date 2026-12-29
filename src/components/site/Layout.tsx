@@ -9,7 +9,7 @@ export function SiteLayout({
   seo,
 }: {
   children: ReactNode;
-  seo?: { title?: string; description?: string };
+  seo?: { title?: string; description?: string; noindex?: boolean };
 }) {
   return (
     <div className="min-h-screen flex flex-col overflow-x-clip">

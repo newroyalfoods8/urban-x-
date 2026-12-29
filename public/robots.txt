@@ -1,2 +1,9 @@
 User-agent: *
 Allow: /
+
+# Keep private and implementation paths out of search indexes.
+Disallow: /api/
+Disallow: /src/
+Disallow: /node_modules/
+
+Sitemap: https://demarvelinfrasolutions.com/sitemap.xml
